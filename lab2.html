@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Find Max</title>
+  <style>
+    body { font-family: system-ui; margin: 20px; }
+    label { display: block; margin: 8px 0; }
+    .hint { color: #555; font-size: 14px; }
+    .out { margin-top: 10px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>Find Max</h1>
+
+  <label>Danh sách số (CSV)
+    <input id="csv" type="text" value="3, 10, -2, abc, 7.5">
+  </label>
+  <p class="hint">Giá trị không phải số sẽ bị bỏ qua.</p>
+  <button id="btn">Find max</button>
+
+  <p id="out" class="out"></p>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+
+    function findMaxFromCsv(csv) {
+      const parts = String(csv).split(",").map(s => s.trim()).filter(Boolean);
+      let max = -Infinity;
+      for (const p of parts) {
+        const n = Number(p);
+        if (Number.isFinite(n) && n > max) max = n;
+      }
+      if (max === -Infinity) throw new Error("Không có số hợp lệ.");
+      return max;
+    }
+
+    $("btn").onclick = () => {
+      try {
+        const mx = findMaxFromCsv($("csv").value);
+        $("out").textContent = `Max = ${mx}`;
+      } catch (e) {
+        $("out").textContent = e.message;
+      }
+    };
+  </script>
+</body>
+</html>
